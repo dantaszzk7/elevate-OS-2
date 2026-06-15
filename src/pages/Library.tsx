@@ -71,8 +71,26 @@ export default function Library({
         </button>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row gap-3 shadow-md">
+      {library.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center max-w-xl mx-auto space-y-4 my-10 animate-fade-in">
+          <div className="bg-blue-500/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto">
+            <Image className="w-6 h-6 text-blue-500" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-slate-200 font-bold text-sm">Biblioteca de Ativos Vazia</h3>
+            <p className="text-slate-400 text-xs">Nenhuma imagem ou mockup salvo ainda. Cadastre aqui capturas de tela e mockups visuais antes de enviar abordagens personalizadas.</p>
+          </div>
+          <button
+            onClick={openCreateItemModal}
+            className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all mx-auto cursor-pointer"
+          >
+            Cadastrar Primeiro Mockup
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* Filter and Search Bar */}
+          <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row gap-3 shadow-md">
         
         {/* Search */}
         <div className="relative flex-grow">
@@ -156,7 +174,7 @@ export default function Library({
                     {item.title}
                   </h3>
                   <div className="flex flex-wrap gap-1 mt-2 text-[8.5px] uppercase font-bold text-slate-450 tracking-wider">
-                    {item.tags.split(',').map((tag, i) => (
+                    {(item.tags || '').split(',').filter(tag => tag && tag.trim()).map((tag, i) => (
                       <span key={i} className="bg-slate-950 border border-slate-850 px-1.5 py-0.2 rounded text-slate-400">
                         #{tag.trim()}
                       </span>
@@ -199,7 +217,8 @@ export default function Library({
           ))
         )}
       </div>
-
+      </>
+      )}
     </div>
   );
 }

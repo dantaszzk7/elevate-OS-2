@@ -1,1 +1,67 @@
 @import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar Styles */
+.elevate-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.elevate-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.elevate-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.elevate-scrollbar::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 999px;
+  border: 1px solid #334155;
+}
+
+.elevate-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+.table-wrapper,
+.kanban-wrapper,
+.cards-wrapper,
+.calendar-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.kanban-board {
+  min-width: 1200px;
+}
+
+.data-table {
+  min-width: 1000px;
+}

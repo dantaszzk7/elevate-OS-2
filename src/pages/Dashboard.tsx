@@ -42,7 +42,7 @@ export default function Dashboard({
   openQuickProposalModal,
   openQuickEventModal
 }: DashboardProps) {
-  const { leads, projects, tasks, financials, calendar } = useDatabase();
+  const { leads, projects, tasks, financials, calendar, importBaseTemplates, importAllDemoData } = useDatabase();
 
   // Dynamic calculations based on real database records
   const totalLeads = leads.length;
@@ -148,6 +148,41 @@ export default function Dashboard({
 
   return (
     <div id="dashboard_view" className="space-y-8 font-sans">
+      {/* Onboarding and importer help banners */}
+      {leads.length === 0 && projects.length === 0 && (
+        <div className="bg-gradient-to-r from-blue-950/25 via-indigo-950/20 to-slate-900 border border-blue-900/30 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
+              <span className="text-lg">⚡</span> Bem-vindo ao Elevate OS!
+            </h2>
+            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
+              Sua conta foi inicializada sem dados de demonstração (leads, propostas, relatórios e projetos vazios). Você pode cadastrar seus próprios registros do zero ou instalar nossos modelos e templates institucionais para testes imediatos.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                importBaseTemplates();
+                alert('Modelos base de Nichos, Serviços e Cópias importados com sucesso! Você já pode visualizá-los em suas respectivas abas.');
+              }}
+              className="bg-slate-800 hover:bg-slate-700 hover:text-white text-slate-300 border border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer"
+            >
+              Importar Modelos (Nichos, Serviços, Cópias)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                importAllDemoData();
+                alert('Toda a base de dados de demonstração (leads, propostas, projetos e finanças) foi importada! Divirta-se explorando o painel executivo.');
+              }}
+              className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all shadow-lg hover:shadow-blue-500/20 cursor-pointer"
+            >
+              Importar Demonstração Completa
+            </button>
+          </div>
+        </div>
+      )}
       {/* Header and Quick Buttons */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>

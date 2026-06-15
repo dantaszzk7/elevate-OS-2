@@ -273,4 +273,28 @@ export interface AgencySettings {
   };
   created_at: string;
   updated_at: string;
+  default_whatsapp_template?: string;
+  pix_key?: string;
+  support_email?: string;
 }
+
+export interface AITool {
+  id: string;
+  name: string;
+  category?: string;
+  description?: string;
+  main_function?: string;
+  use_cases?: string;
+  services_related?: string;
+  tool_url?: string;
+  pricing_type?: string;
+  monthly_cost?: number;
+  status?: string; // 'ativo', 'testando', 'favorito', 'pausado', 'substituido', 'nao_usar'
+  priority?: string; // 'baixa', 'media', 'alta'
+  prompts?: string;
+  example_usage?: string;
+  notes?: string;
+  created_at: string;
+  updated_at: string;
+}
+

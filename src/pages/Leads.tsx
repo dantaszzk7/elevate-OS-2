@@ -153,8 +153,26 @@ export default function Leads({
         </button>
       </div>
 
-      {/* Search & Filter Bar */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col lg:flex-row gap-3 shadow-md">
+      {leads.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center max-w-xl mx-auto space-y-4 my-10 animate-fade-in">
+          <div className="bg-blue-500/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto">
+            <User className="w-6 h-6 text-blue-500" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-slate-200 font-bold text-sm">Seu funil está vazio</h3>
+            <p className="text-slate-400 text-xs">Nenhum lead cadastrado ainda. Adicione seu primeiro possível cliente para iniciar abordagens.</p>
+          </div>
+          <button
+            onClick={openCreateLeadModal}
+            className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all mx-auto cursor-pointer"
+          >
+            Cadastrar Primeiro Lead
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* Search & Filter Bar */}
+          <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col lg:flex-row gap-3 shadow-md">
         <div className="relative flex-1">
           <Search className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 w-5 h-5 my-auto" />
           <input
@@ -387,6 +405,8 @@ export default function Leads({
           })}
         </div>
       </div>
-    </div>
-  );
+    </>
+  )}
+</div>
+);
 }

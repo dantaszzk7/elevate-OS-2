@@ -21,7 +21,7 @@ interface CopiesProps {
 }
 
 export default function Copies({ onEditCopy, openCreateCopyModal }: CopiesProps) {
-  const { copies, niches, services, deleteCopy } = useDatabase();
+  const { copies, niches, services, deleteCopy, importBaseTemplates } = useDatabase();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedNiche, setSelectedNiche] = useState('all');
   const [selectedType, setSelectedType] = useState('all');
@@ -77,8 +77,37 @@ export default function Copies({ onEditCopy, openCreateCopyModal }: CopiesProps)
         </button>
       </div>
 
-      {/* Filter and Search controls */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col lg:flex-row gap-3 shadow-md">
+      {copies.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center max-w-xl mx-auto space-y-4 my-10 animate-fade-in">
+          <div className="bg-purple-500/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto">
+            <Sparkles className="w-6 h-6 text-purple-500" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-slate-200 font-bold text-sm">Biblioteca de Scripts Vazia</h3>
+            <p className="text-slate-400 text-xs">Nenhuma copy cadastrada ainda. Crie sua primeira mensagem de abordagem ou instale nossos modelos comerciais padrões.</p>
+          </div>
+          <div className="flex justify-center gap-3">
+            <button
+              onClick={openCreateCopyModal}
+              className="bg-purple-600 hover:bg-purple-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer shadow-md"
+            >
+              Criar Primeira Copy
+            </button>
+            <button
+              onClick={() => {
+                importBaseTemplates();
+                alert('Modelos base importados com sucesso! Agora você já possui copies prontas para todos os nichos e fases de venda.');
+              }}
+              className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer"
+            >
+              Importar Modelos Oficiais
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Filter and Search controls */}
+          <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col lg:flex-row gap-3 shadow-md">
         
         {/* Text Search */}
         <div className="relative flex-1">
@@ -235,6 +264,8 @@ export default function Copies({ onEditCopy, openCreateCopyModal }: CopiesProps)
           ))
         )}
       </div>
+      </>
+      )}
     </div>
   );
 }

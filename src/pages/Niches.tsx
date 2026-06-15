@@ -32,7 +32,7 @@ export default function Niches({
   onQuickCreateLeadFromNiche,
   onQuickCreateCopyFromNiche
 }: NichesProps) {
-  const { niches, deleteNiche } = useDatabase();
+  const { niches, deleteNiche, importBaseTemplates } = useDatabase();
   const [searchTerm, setSearchTerm] = useState('');
 
   // Filter niches array
@@ -66,8 +66,37 @@ export default function Niches({
         </button>
       </div>
 
-      {/* Search Filter input */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center shadow-md">
+      {niches.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center max-w-xl mx-auto space-y-4 my-10 animate-fade-in">
+          <div className="bg-blue-500/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto">
+            <Compass className="w-6 h-6 text-blue-500" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-slate-200 font-bold text-sm">Nenhum Nicho Configurado</h3>
+            <p className="text-slate-400 text-xs">Configure seus nichos de mercado (ex: Barbearias, Advogados) ou instale nossos nichos estratégicos demonstrativos padrões.</p>
+          </div>
+          <div className="flex justify-center gap-3">
+            <button
+              onClick={openCreateNicheModal}
+              className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer shadow-md"
+            >
+              Criar Primeiro Nicho
+            </button>
+            <button
+              onClick={() => {
+                importBaseTemplates();
+                alert('Nichos comerciais base importados com sucesso! Agora você possui configurações estratégicas prontas.');
+              }}
+              className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all cursor-pointer"
+            >
+              Importar Nichos Recomendados
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Search Filter input */}
+          <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex items-center shadow-md">
         <div className="relative flex-1">
           <Search className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 w-5 h-5 my-auto" />
           <input
@@ -205,6 +234,8 @@ export default function Niches({
           ))
         )}
       </div>
+      </>
+      )}
     </div>
   );
 }

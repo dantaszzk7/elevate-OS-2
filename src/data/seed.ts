@@ -9,14 +9,15 @@ import {
   LibraryItem,
   CalendarEvent,
   AgencySettings,
-  Proposal
+  Proposal,
+  AITool
 } from '../types';
 
 export const INITIAL_AGENCY_SETTINGS: AgencySettings = {
   id: 'agency-settings-1',
   agency_name: 'Elevate',
   logo_url: '',
-  primary_color: '#2d5bff',
+  primary_color: '#2563EB',
   whatsapp: '+55 11 99999-9999',
   instagram: '@elevate.agencia',
   email: 'contato@elevate.com.br',
@@ -26,6 +27,9 @@ export const INITIAL_AGENCY_SETTINGS: AgencySettings = {
     follow_up: 'Olá {client}, tudo bem? Dando uma olhada rápida no seu setor de {niche}, vi que seus concorrentes estão avançando. Fiz e salvei um mockup exclusivo para ilustrar como ficaria o seu novo {service}. Que tal analisarmos amanhã?',
     proposal_sent: 'Olá {client}, segue em anexo a proposta comercial para a {company}. Ela contempla toda a estratégia de {service} com foco em escala.'
   },
+  default_whatsapp_template: 'Olá {client}, notei que a {company} está fazendo um ótimo trabalho, mas sinto que podemos aumentar o número de clientes otimizando seu posicionamento digital com {service}. Podemos bater um papo de 10 min?',
+  pix_key: 'PIX: CNPJ - 00.322.000/0001-99 (Banco Inter)',
+  support_email: 'contato@elevate.com.br',
   created_at: new Date('2026-01-01').toISOString(),
   updated_at: new Date('2026-06-14').toISOString()
 };
@@ -715,3 +719,83 @@ export const INITIAL_CALENDAR_EVENTS: CalendarEvent[] = [
     updated_at: new Date().toISOString()
   }
 ];
+
+export const INITIAL_AI_TOOLS: AITool[] = [
+  {
+    id: 'ai-google-ai-studio',
+    name: 'Google AI Studio',
+    category: 'Criação de sistemas',
+    description: 'Ambiente de desenvolvimento web para prototipagem rápida com modelos Gemini, estruturação de prompts avançados e geração de chaves de API.',
+    main_function: 'Criar, testar e prototipar sistemas com IA e exportar códigos funcionais do Gemini.',
+    use_cases: 'Construir prompts de sistema complexos, testar parâmetros de temperatura e segurança, obter trechos de código TypeScript limpos.',
+    services_related: 'Landing page, Sistema personalizado, CRM simples, Copy de prospecção',
+    tool_url: 'https://aistudio.google.com/',
+    pricing_type: 'Freemium',
+    monthly_cost: 0,
+    status: 'ativo',
+    priority: 'alta',
+    prompts: 'Crie um prompt estruturado de sistema para um assistente conversacional do setor de {niche}. Considere o produto {recommended_product} e monte o fluxo de onboarding.',
+    example_usage: 'Criar um prompt completo para desenvolver um sistema de cardápio digital ou CRM para cliente.',
+    notes: 'Excelente para testar o Gemini 1.5 Pro com contextos imensos devido ao input de tokens extremamente generoso.',
+    created_at: new Date('2026-06-01').toISOString(),
+    updated_at: new Date('2026-06-15').toISOString()
+  },
+  {
+    id: 'ai-chatgpt',
+    name: 'ChatGPT',
+    category: 'Copywriting',
+    description: 'Interface de conversação baseada em modelos GPT, extremamente versátil para redação de textos, roteiros, brainstormings e análise textual.',
+    main_function: 'Criar copies, estruturar projetos, organizar ideias e gerar prompts.',
+    use_cases: 'Refinar mensagens de abordagem inicial, criar scripts de follow-up, estruturar sumários executivos de propostas.',
+    services_related: 'Copy de prospecção, Apresentações, Landing page',
+    tool_url: 'https://chatgpt.com/',
+    pricing_type: 'Freemium',
+    monthly_cost: 20,
+    status: 'favorito',
+    priority: 'alta',
+    prompts: 'Atue como um redator publicitário sênior especialista em outbound e escrita persuasiva. Redija uma mensagem curta para WhatsApp voltada ao setor de {niche}.',
+    example_usage: 'Redação de e-mails frios de alta conversão para o setor de barbearias e imobiliárias.',
+    notes: 'A assinatura Plus garante acesso ao GPT-4o e criação de GPTs personalizados da agência Elevate.',
+    created_at: new Date('2026-06-01').toISOString(),
+    updated_at: new Date('2026-06-15').toISOString()
+  },
+  {
+    id: 'ai-codex',
+    name: 'Codex',
+    category: 'Programação',
+    description: 'Motor de inteligência artificial otimizado para o aprendizado e escrita de código de programação em dezenas de linguagens.',
+    main_function: 'Criar, revisar e corrigir código.',
+    use_cases: 'Gerar códigos boilerplates em React, depurar blocos assíncronos no NodeJS, escrever queries SQL de alta eficiência.',
+    services_related: 'Sistema personalizado, CRM simples, Sistema de agendamento',
+    tool_url: 'https://openai.com/blog/openai-codex/',
+    pricing_type: 'Paga',
+    monthly_cost: 10,
+    status: 'ativo',
+    priority: 'alta',
+    prompts: 'Escreva uma função TypeScript que receba uma lista de transações financeiras e devolva o parceiro de fluxo de caixa anual estruturado por status.',
+    example_usage: 'IA usada para transformar de forma ágil ideias brutas em código de produção e encontrar memory leaks.',
+    notes: 'Integrado diretamente nas extensões do VS Code e editores modernos via copilotos da agência.',
+    created_at: new Date('2026-06-01').toISOString(),
+    updated_at: new Date('2026-06-15').toISOString()
+  },
+  {
+    id: 'ai-canva-ia',
+    name: 'Canva IA',
+    category: 'Design',
+    description: 'Suíte de ferramentas inteligentes integradas ao Canva, como Magic Studio, para expansão de imagens, remoção de fundos e geração de layouts com IA.',
+    main_function: 'Criar peças visuais, apresentações e artes rápidas com assistência inteligente.',
+    use_cases: 'Remover fundos de fotos enviadas por clientes, expandir banners curtos, criar mockups para propostas de forma acelerada.',
+    services_related: 'Criação de imagens, Apresentações, Vídeos',
+    tool_url: 'https://www.canva.com/',
+    pricing_type: 'Freemium',
+    monthly_cost: 15,
+    status: 'ativo',
+    priority: 'media',
+    prompts: 'Melhore a iluminação e resolução deste mockup e ajuste a proporção para uma publicação de Instagram de alta conversão.',
+    example_usage: 'Criação de criativos e mockups visuais profissionais de postagens em menos de 5 minutos.',
+    notes: 'Compartilhado com o time de design e marketing para acelerar entregas de posts de redes sociais.',
+    created_at: new Date('2026-06-01').toISOString(),
+    updated_at: new Date('2026-06-15').toISOString()
+  }
+];
+

@@ -18,7 +18,8 @@ import {
   TaskStatus,
   PriorityType,
   LibraryItemType,
-  CalendarEventType
+  CalendarEventType,
+  AITool
 } from '../types';
 import {
   INITIAL_AGENCY_SETTINGS,
@@ -31,7 +32,8 @@ import {
   INITIAL_TASKS,
   INITIAL_FINANCIALS,
   INITIAL_RESOURCE_LIBRARY,
-  INITIAL_CALENDAR_EVENTS
+  INITIAL_CALENDAR_EVENTS,
+  INITIAL_AI_TOOLS
 } from '../data/seed';
 
 // Storage Cache Keys
@@ -47,12 +49,14 @@ const STORAGE_KEYS = {
   FINANCIALS: 'elevate_financials',
   LIBRARY: 'elevate_library',
   CALENDAR: 'elevate_calendar',
-  USER: 'elevate_user'
+  USER: 'elevate_user',
+  AITOOLS: 'elevate_ai_tools'
 };
 
 interface DatabaseContextProps {
   user: { email: string; name: string; role: string } | null;
   settings: AgencySettings;
+  agencySettings: AgencySettings;
   niches: Niche[];
   services: Service[];
   leads: Lead[];
@@ -63,6 +67,7 @@ interface DatabaseContextProps {
   financials: FinancialRecord[];
   library: LibraryItem[];
   calendar: CalendarEvent[];
+  aiTools: AITool[];
   
   // Auth Functions
   login: (email: string, password?: string) => boolean;
@@ -125,9 +130,17 @@ interface DatabaseContextProps {
   updateCalendarEvent: (id: string, updates: Partial<CalendarEvent>) => void;
   deleteCalendarEvent: (id: string) => void;
 
+  // CRUD AI Tools
+  addAITool: (tool: Omit<AITool, 'id' | 'created_at' | 'updated_at'>) => AITool;
+  updateAITool: (id: string, updates: Partial<AITool>) => void;
+  deleteAITool: (id: string) => void;
+
   // Settings Save
   updateSettings: (updates: Partial<AgencySettings>) => void;
+  updateAgencySettings: (updates: Partial<AgencySettings>) => void;
   resetAllData: () => void;
+  importBaseTemplates: () => void;
+  importAllDemoData: () => void;
 }
 
 const DatabaseContext = createContext<DatabaseContextProps | undefined>(undefined);
@@ -146,52 +159,57 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
 
   const [niches, setNiches] = useState<Niche[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.NICHES);
-    return saved ? JSON.parse(saved) : INITIAL_NICHES;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [services, setServices] = useState<Service[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.SERVICES);
-    return saved ? JSON.parse(saved) : INITIAL_SERVICES;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [leads, setLeads] = useState<Lead[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.LEADS);
-    return saved ? JSON.parse(saved) : INITIAL_LEADS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [copies, setCopies] = useState<Copy[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.COPIES);
-    return saved ? JSON.parse(saved) : INITIAL_COPIES;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [proposals, setProposals] = useState<Proposal[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.PROPOSALS);
-    return saved ? JSON.parse(saved) : INITIAL_PROPOSALS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [projects, setProjects] = useState<Project[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.PROJECTS);
-    return saved ? JSON.parse(saved) : INITIAL_PROJECTS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [tasks, setTasks] = useState<Task[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.TASKS);
-    return saved ? JSON.parse(saved) : INITIAL_TASKS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [financials, setFinancials] = useState<FinancialRecord[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.FINANCIALS);
-    return saved ? JSON.parse(saved) : INITIAL_FINANCIALS;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [library, setLibrary] = useState<LibraryItem[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.LIBRARY);
-    return saved ? JSON.parse(saved) : INITIAL_RESOURCE_LIBRARY;
+    return saved ? JSON.parse(saved) : [];
   });
 
   const [calendar, setCalendar] = useState<CalendarEvent[]>(() => {
     const saved = localStorage.getItem(STORAGE_KEYS.CALENDAR);
-    return saved ? JSON.parse(saved) : INITIAL_CALENDAR_EVENTS;
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  const [aiTools, setAiTools] = useState<AITool[]>(() => {
+    const saved = localStorage.getItem(STORAGE_KEYS.AITOOLS);
+    return saved ? JSON.parse(saved) : [];
   });
 
   // Persist transitions in localStorage
@@ -242,6 +260,10 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.CALENDAR, JSON.stringify(calendar));
   }, [calendar]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.AITOOLS, JSON.stringify(aiTools));
+  }, [aiTools]);
 
   // Auth Functions
   const login = (email: string, password?: string) => {
@@ -765,28 +787,88 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     setCalendar(prev => prev.filter(item => item.id !== id));
   };
 
+  // CRUD AI Tools
+  const addAITool = (toolData: Omit<AITool, 'id' | 'created_at' | 'updated_at'>) => {
+    const newTool: AITool = {
+      ...toolData,
+      id: `ai-${Date.now()}`,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString()
+    };
+    setAiTools(prev => [newTool, ...prev]);
+    return newTool;
+  };
+
+  const updateAITool = (id: string, updates: Partial<AITool>) => {
+    setAiTools(prev =>
+      prev.map(item => (item.id === id ? { ...item, ...updates, updated_at: new Date().toISOString() } : item))
+    );
+  };
+
+  const deleteAITool = (id: string) => {
+    setAiTools(prev => prev.filter(item => item.id !== id));
+  };
+
   // Save Config Agency Settings
   const updateSettings = (updates: Partial<AgencySettings>) => {
-    setSettings(prev => ({
-      ...prev,
-      ...updates,
-      updated_at: new Date().toISOString()
-    }));
+    setSettings(prev => {
+      const merged = { ...prev, ...updates, updated_at: new Date().toISOString() };
+      
+      // Keep keys in sync for legacy code
+      if (updates.default_whatsapp_template) {
+        merged.default_messages = {
+          ...merged.default_messages,
+          approach: updates.default_whatsapp_template
+        };
+      }
+      if (updates.pix_key) {
+        merged.payment_info = updates.pix_key;
+      }
+      if (updates.support_email) {
+        merged.email = updates.support_email;
+      }
+      
+      return merged;
+    });
   };
+
+  const updateAgencySettings = updateSettings;
 
   const resetAllData = () => {
     setSettings(INITIAL_AGENCY_SETTINGS);
+    setNiches([]);
+    setServices([]);
+    setLeads([]);
+    setCopies([]);
+    setProposals([]);
+    setProjects([]);
+    setTasks([]);
+    setFinancials([]);
+    setLibrary([]);
+    setCalendar([]);
+    setAiTools([]);
+    localStorage.clear();
+  };
+
+  const importBaseTemplates = () => {
     setNiches(INITIAL_NICHES);
     setServices(INITIAL_SERVICES);
-    setLeads(INITIAL_LEADS);
     setCopies(INITIAL_COPIES);
+    setAiTools(INITIAL_AI_TOOLS);
+  };
+
+  const importAllDemoData = () => {
+    setNiches(INITIAL_NICHES);
+    setServices(INITIAL_SERVICES);
+    setCopies(INITIAL_COPIES);
+    setLeads(INITIAL_LEADS);
     setProposals(INITIAL_PROPOSALS);
     setProjects(INITIAL_PROJECTS);
     setTasks(INITIAL_TASKS);
     setFinancials(INITIAL_FINANCIALS);
     setLibrary(INITIAL_RESOURCE_LIBRARY);
     setCalendar(INITIAL_CALENDAR_EVENTS);
-    localStorage.clear();
+    setAiTools(INITIAL_AI_TOOLS);
   };
 
   return (
@@ -794,6 +876,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
       value={{
         user,
         settings,
+        agencySettings: settings,
         niches,
         services,
         leads,
@@ -804,6 +887,7 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         financials,
         library,
         calendar,
+        aiTools,
         login,
         logout,
         addLead,
@@ -843,8 +927,14 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
         addCalendarEvent,
         updateCalendarEvent,
         deleteCalendarEvent,
+        addAITool,
+        updateAITool,
+        deleteAITool,
         updateSettings,
-        resetAllData
+        updateAgencySettings,
+        resetAllData,
+        importBaseTemplates,
+        importAllDemoData
       }}
     >
       {children}

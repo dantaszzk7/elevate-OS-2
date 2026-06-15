@@ -120,8 +120,26 @@ export default function Projects({
         </button>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col lg:flex-row gap-3 shadow-md">
+      {projects.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center max-w-xl mx-auto space-y-4 my-10 animate-fade-in">
+          <div className="bg-blue-500/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto">
+            <Layers className="w-6 h-6 text-blue-500" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-slate-200 font-bold text-sm">Nenhum projeto em andamento</h3>
+            <p className="text-slate-400 text-xs">Não há nenhum projeto em andamento. Quando uma proposta comercial for aceita por um lead, ela aparecerá aqui para controle de produção de forma automática.</p>
+          </div>
+          <button
+            onClick={openCreateProjectModal}
+            className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all mx-auto cursor-pointer"
+          >
+            Gerar Projeto Manual
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* Filter and Search Bar */}
+          <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col lg:flex-row gap-3 shadow-md">
         
         {/* Text search */}
         <div className="relative flex-1">
@@ -324,6 +342,8 @@ export default function Projects({
           })}
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 }

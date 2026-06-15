@@ -36,6 +36,7 @@ import Financial from './pages/Financial';
 import Library from './pages/Library';
 import Reports from './pages/Reports';
 import Settings from './pages/Settings';
+import AICenter from './pages/AICenter';
 
 import {
   Compass,
@@ -62,7 +63,8 @@ import {
   Menu,
   ChevronLeft,
   FileSpreadsheet,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Brain
 } from 'lucide-react';
 
 function AppContent() {
@@ -321,6 +323,15 @@ function AppContent() {
             </button>
 
             <button
+              onClick={() => navigateTo('ai-center')}
+              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition cursor-pointer
+                ${currentPage === 'ai-center' ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/40 font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-850/40'}`}
+            >
+              <Brain className="w-4 h-4 shrink-0" />
+              Central de IAs
+            </button>
+
+            <button
               onClick={() => navigateTo('reports')}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition cursor-pointer
                 ${currentPage === 'reports' ? 'bg-blue-600 text-white shadow-lg shadow-blue-950/40 font-bold' : 'text-slate-400 hover:text-white hover:bg-slate-850/40'}`}
@@ -535,6 +546,8 @@ function AppContent() {
               onNavigateToCRMWithMockup={openQuickCRMWithMockupPreset}
             />
           )}
+
+          {currentPage === 'ai-center' && <AICenter />}
 
           {currentPage === 'reports' && <Reports />}
 

@@ -143,8 +143,26 @@ export default function Financial({ onEditRecord, openCreateRecordModal }: Finan
 
       </div>
 
-      {/* Filter panel */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row gap-3 shadow-md">
+      {financials.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center max-w-xl mx-auto space-y-4 my-10 animate-fade-in">
+          <div className="bg-emerald-500/10 w-12 h-12 rounded-full flex items-center justify-center mx-auto">
+            <DollarSign className="w-6 h-6 text-emerald-400" />
+          </div>
+          <div className="space-y-1">
+            <h3 className="text-slate-200 font-bold text-sm">Histórico de Caixa Limpo</h3>
+            <p className="text-slate-400 text-xs">Nenhum pagamento registrado ainda. Lance recebíveis automáticos aprovando propostas ou fature despesas operacionais manualmente.</p>
+          </div>
+          <button
+            onClick={openCreateRecordModal}
+            className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wide transition-all mx-auto cursor-pointer"
+          >
+            Registrar Lançamento Avulso
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* Filter panel */}
+          <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row gap-3 shadow-md">
         
         {/* Search Input */}
         <div className="relative flex-grow">
@@ -289,7 +307,8 @@ export default function Financial({ onEditRecord, openCreateRecordModal }: Finan
           </table>
         </div>
       </div>
-
+      </>
+      )}
     </div>
   );
 }

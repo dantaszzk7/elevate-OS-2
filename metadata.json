@@ -1,0 +1,6 @@
+{
+  "name": "Elevate OS",
+  "description": "Sistema completo de CRM e gestão interna para a agência digital Elevate, controlando Leads, Funis, Copies, Nichos, Serviços, Propostas, Projetos, Financeiro e Biblioteca de Prospecção.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
